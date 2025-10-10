@@ -1,0 +1,11 @@
+Model Information:
+* title:	Sam Pashmi's Batmobile
+* source:	https://sketchfab.com/3d-models/sam-pashmis-batmobile-855e273ef18b472f8531e552d529224b
+* author:	SamPashmi (https://sketchfab.com/sexysam14)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Sam Pashmi's Batmobile" (https://sketchfab.com/3d-models/sam-pashmis-batmobile-855e273ef18b472f8531e552d529224b) by SamPashmi (https://sketchfab.com/sexysam14) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
