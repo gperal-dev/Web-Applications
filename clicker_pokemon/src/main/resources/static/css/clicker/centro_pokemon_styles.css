@@ -1,0 +1,52 @@
+/* Botón fijo en la parte inferior derecha */
+.button-centro-pokemon {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 8;
+  }
+  
+  /* Configuración del Centro Pokémon desde la derecha */
+  .offcanvas-end {
+    width: 300px; /* Ancho del Centro Pokémon */
+    height: 100vh; /* Altura completa */
+    background-color: #f8f9fa; /* Fondo claro */
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+  }
+  
+  /* Grid de Pokémon */
+  .pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas */
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+  
+  /* Celdas de Pokémon */
+  .pokemon-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: #e0f7fa;
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+  }
+  
+  .pokemon-cell:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Imágenes de los Pokémon */
+  .pokemon-cell img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+  }
+  
+  
+  

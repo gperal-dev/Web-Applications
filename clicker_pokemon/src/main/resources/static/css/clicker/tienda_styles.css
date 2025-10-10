@@ -1,0 +1,11 @@
+.button-tienda {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 8;
+    /* Asegura que el botón esté por encima del contenido */
+}
+
+.offcanvas {
+    z-index: 10;
+}

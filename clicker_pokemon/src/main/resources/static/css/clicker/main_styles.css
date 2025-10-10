@@ -1,0 +1,252 @@
+body {
+  text-align: center;
+  padding-top: 50px;
+  background-color: #d3e1f0;
+}
+
+.container{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokemon-container {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 5px solid #000;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 30px rgba(251, 255, 0, 0.5);
+}
+
+.counter-div{
+  display:flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+#clickCount{
+  font-size: 50px;
+}
+
+#pokemonedaIconCount{
+  width: 50px;
+  height: 50px;
+}
+
+.pokemon {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#centralPokemon {
+  width: 250px;
+  height: 250px;
+  z-index: 100; /* Siempre encima */
+  transition: transform 0.2s ease;
+}
+.orbiting-pokemon {
+  animation: orbit 10s linear infinite;
+  --start-angle: 0deg;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(var(--start-angle)) translateX(230px) rotate(calc(-1 * var(--start-angle)));
+  }
+  100% {
+    transform: rotate(calc(360deg + var(--start-angle))) translateX(230px) rotate(calc(-360deg - var(--start-angle)));
+  }
+}
+
+@keyframes spiralFall {
+  0% {
+    transform: rotate(calc(360deg + var(--start-angle))) translateX(230px) rotate(calc(-360deg - var(--start-angle)));
+  }
+  100% {
+    transform: rotate(calc(1080deg + var(--start-angle))) translateX(0px) rotate(calc(-1080deg - var(--start-angle)));
+  }
+}
+
+@keyframes pokeballFly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+}
+
+@keyframes circleFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -20px) scale(1.2);
+  }
+  50% {
+    transform: translate(-20px, -20px) scale(1);
+  }
+  75% {
+    transform: translate(20px, 20px) scale(0.8);
+  }
+  100% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+}
+
+.pokeball {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-image: url('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png');
+  background-size: cover;
+  border-radius: 50%;
+  animation: pokeballFly 1s ease-out, circleFly 1s ease-out;
+}
+
+@keyframes centralPokemonHit {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.2) rotate(15deg);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes hitParticles {
+  0% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2) translate(var(--x-offset, 0), var(--y-offset, 0));
+  }
+}
+
+.hit-effect {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: yellow;
+  border-radius: 50%;
+  animation: hitParticles 0.5s ease-out;
+  pointer-events: none;
+}
+
+@keyframes fadeToBlackAndShrink {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    filter: brightness(0);
+    opacity: 0;
+  }
+}
+
+@keyframes growFromSmall {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#eggZone {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: row;   /* Asegura que los elementos estén en una fila */
+  flex-wrap: wrap;        /* Permite que los elementos se envuelvan si no caben en una fila */
+  justify-content: center;  /* Alinea los elementos al principio */
+  gap: 10px;              /* Espacio entre los huevos */
+}
+
+
+
+.mejoras-div{
+  border: 4px solid grey;
+  border-radius: 20px;
+  width: 800px;
+  height: 150px;
+  margin-top: 2vh;
+}
+
+
+/* Estilo de huevo antes de eclosionar */
+.eggIcon {
+  width: 50px;
+  height: 70px;
+  box-shadow: 0px 12px 10px rgba(0, 0, 0, 0.3);
+  /*background-color: #f1c40f;*/
+  border-radius: 50%;
+  /*border: 2px solid #d35400;*/
+  position: relative;
+  margin: 10px;
+  animation: eggBounce 1s ease-in-out infinite;
+  transition: transform 0.3s ease-in-out; /* Transición para un cambio de escala */
+}
+
+/* Animación de rebote del huevo */
+@keyframes eggBounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+#iconoSobres{
+  width: 150px;
+  height: 100px;
+  position: fixed;
+  z-index: 8;
+  bottom: 20px;
+  right: 20px;
+}
+
+
+
+
+
+
+
+
+  
+  
+  
+
+
+

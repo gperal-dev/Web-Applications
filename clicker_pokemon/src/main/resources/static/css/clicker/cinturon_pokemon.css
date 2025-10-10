@@ -1,0 +1,91 @@
+.cinturon-pokemon{
+  border: 2px solid gray;
+  border-radius: 20px;
+  width: 460px;
+  height: 100px;
+  margin-top: 2vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+/* Estilo para las celdas de Pokémon */
+.pokemon-cell {
+    width: 100px;
+    height: 120px;
+    background-color: #f0f0f0;
+    border: 1px solid #a55858;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 10px;
+    padding: 10px;
+    display: inline-block;
+  }
+  
+  .pokemon-cell img {
+    width: 20px;
+    height: 20px;
+    background-image: url("../../img/huevo.png");
+    background-position: center;
+    background-size: cover;
+  }
+  
+  
+  
+  .pokemon-slot {
+    width: 60px;
+    height: 80px;
+    background-color: transparent;
+    border: transparent;
+    background-image: url("../../img/pikachu.png");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+  
+  .pokemon-slot p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+ /* Estilo para las cartas de Pokémon */
+.pokemon-card {
+    width: 150px;
+    height: 200px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.pokemon-card .pokemon-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.pokemon-card .pokemon-name {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Estilo para el cinturón de Pokémon */
+.cinturon-pokemon {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+
+  
+  
