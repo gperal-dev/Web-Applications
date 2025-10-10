@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Inversión Avanzada</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-chart-line"></i> Calculadora de Inversión Pro</h1>
+                <p>Analiza y proyecta el crecimiento de tus inversiones con precisión</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Parámetros de Inversión</h2>
+                    <form id="investment-form" class="investment-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="initial-amount">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span id="initial-amount-label">Monto Inicial ($)</span>
+                                </label>
+                                <input type="number" id="initial-amount" name="initialAmount" 
+                                       value="10000" min="0" step="100" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="monthly-amount">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span id="monthly-amount-label">Aporte Mensual ($)</span>
+                                </label>
+                                <input type="number" id="monthly-amount" name="monthlyAmount" 
+                                       value="500" min="0" step="50" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="annual-return">
+                                    <i class="fas fa-percentage"></i>
+                                    Rentabilidad Anual (%)
+                                </label>
+                                <input type="number" id="annual-return" name="annualReturn" 
+                                       value="7" min="0" max="50" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="inflation-rate">
+                                    <i class="fas fa-trending-up"></i>
+                                    Inflación Anual (%)
+                                </label>
+                                <input type="number" id="inflation-rate" name="inflationRate" 
+                                       value="3" min="0" max="20" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="investment-years">
+                                    <i class="fas fa-clock"></i>
+                                    Años de Inversión
+                                </label>
+                                <input type="number" id="investment-years" name="investmentYears" 
+                                       value="20" min="1" max="50" step="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="compound-interest">
+                                    <i class="fas fa-cogs"></i>
+                                    Tipo de Interés
+                                </label>
+                                <select id="compound-interest" name="compoundInterest" required>
+                                    <option value="true">Interés Compuesto</option>
+                                    <option value="false">Interés Simple</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">
+                                    <i class="fas fa-money-bill"></i>
+                                    Moneda
+                                </label>
+                                <select id="currency" name="currency" required>
+                                    <option value="USD">Dólares (USD) $</option>
+                                    <option value="EUR">Euros (EUR) €</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-calculate">
+                                <i class="fas fa-play"></i>
+                                Calcular Inversión
+                            </button>
+                            <button type="button" id="reset-btn" class="btn-reset">
+                                <i class="fas fa-redo"></i>
+                                Reiniciar
+                            </button>
+                            <button type="button" id="export-btn" class="btn-export">
+                                <i class="fas fa-download"></i>
+                                Exportar Datos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Aporte Inicial</h3>
+                            <p id="initial-amount-display" class="amount">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Invertido</h3>
+                            <p id="total-invested" class="amount">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Valor Final</h3>
+                            <p id="final-value" class="amount">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Ganancia Total</h3>
+                            <p id="total-gain" class="amount">$0</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Valor Real (Inflación)</h3>
+                            <p id="real-value" class="amount">$0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="card">
+                            <h3><i class="fas fa-chart-line"></i> Evolución de la Inversión</h3>
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="card">
+                            <h3><i class="fas fa-chart-pie"></i> Composición Final</h3>
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="card">
+                            <h3><i class="fas fa-chart-bar"></i> Comparación Anual</h3>
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Results Table -->
+                <div class="table-section">
+                    <div class="card">
+                        <h3><i class="fas fa-table"></i> Proyección Detallada Año por Año</h3>
+                        <div class="table-container">
+                            <table id="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Año</th>
+                                        <th>Aporte Inicial</th>
+                                        <th>Aporte Anual</th>
+                                        <th>Total Acumulado</th>
+                                        <th>Valor Nominal</th>
+                                        <th>Valor Real</th>
+                                        <th>Ganancia</th>
+                                        <th>ROI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenario Comparison -->
+                <div class="scenario-section">
+                    <div class="card">
+                        <h3><i class="fas fa-balance-scale"></i> Comparador de Escenarios</h3>
+                        <div class="scenario-grid">
+                            <div class="scenario-item">
+                                <h4>Escenario Conservador</h4>
+                                <p id="conservative-scenario">Rentabilidad: 4% anual</p>
+                            </div>
+                            <div class="scenario-item">
+                                <h4>Escenario Moderado</h4>
+                                <p id="moderate-scenario">Rentabilidad: 7% anual</p>
+                            </div>
+                            <div class="scenario-item">
+                                <h4>Escenario Agresivo</h4>
+                                <p id="aggressive-scenario">Rentabilidad: 12% anual</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Calculadora de Inversión Pro. Diseñada para maximizar tu crecimiento financiero.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
