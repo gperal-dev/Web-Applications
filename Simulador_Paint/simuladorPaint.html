@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Paint</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f0f0f0;
+      }
+      .container {
+        width: 90%;
+        height: 90%;
+        position: relative;
+        background-color: white;
+        border: 1px solid #000;
+      }
+      #canvas {
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        border: 1px solid #ccc;
+      }
+      .tools {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 1;
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 10px;
+        border-radius: 8px;
+      }
+      .tools button {
+        padding: 8px 16px;
+        margin: 5px;
+        cursor: pointer;
+      }
+      .tools input[type="color"] {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="tools">
+        <button id="clearBtn">Borrar</button>
+        <input type="color" id="colorPicker" value="#000000" />
+        <button id="saveBtn">Guardar</button>
+      </div>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      const colorPicker = document.getElementById("colorPicker");
+      const clearBtn = document.getElementById("clearBtn");
+      const saveBtn = document.getElementById("saveBtn");
+
+      // Función para actualizar el tamaño del lienzo
+      function resizeCanvas() {
+        const container = document.querySelector(".container");
+        canvas.width = container.offsetWidth;
+        canvas.height = container.offsetHeight;
+      }
+
+      // Llamamos a la función al cargar la página y al cambiar el tamaño de la ventana
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas(); // Ajuste inicial del tamaño del lienzo
+
+      let painting = false;
+      let currentColor = colorPicker.value;
+
+      // Función para obtener la posición exacta del mouse en el lienzo
+      function getMousePos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width; // Factor de escala en X
+        const scaleY = canvas.height / rect.height; // Factor de escala en Y
+        return {
+          x: (e.clientX - rect.left) * scaleX, // Coordenada X relativa al lienzo
+          y: (e.clientY - rect.top) * scaleY, // Coordenada Y relativa al lienzo
+        };
+      }
+
+      // Función para empezar a pintar
+      function startPosition(e) {
+        painting = true;
+        draw(e);
+      }
+
+      // Función para detener el pintado
+      function endPosition() {
+        painting = false;
+        ctx.beginPath();
+      }
+
+      // Función para dibujar sobre el lienzo
+      function draw(e) {
+        if (!painting) return;
+
+        const mousePos = getMousePos(e);
+        const x = mousePos.x;
+        const y = mousePos.y;
+
+        // Configurar el estilo de dibujo
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = currentColor;
+
+        // Dibuja la línea
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      }
+
+      // Manejo de eventos del lienzo
+      canvas.addEventListener("mousedown", startPosition);
+      canvas.addEventListener("mouseup", endPosition);
+      canvas.addEventListener("mousemove", draw);
+
+      // Cambio de color
+      colorPicker.addEventListener("input", (e) => {
+        currentColor = e.target.value;
+      });
+
+      // Borrar el lienzo
+      clearBtn.addEventListener("click", () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+
+      // Guardar la imagen
+      saveBtn.addEventListener("click", () => {
+        const imageData = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = imageData;
+        link.download = "paint_image.png";
+        link.click();
+      });
+    </script>
+  </body>
+</html>
